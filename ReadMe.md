@@ -1,10 +1,14 @@
-# VR Text to Speech
+# ApaMic
 
 ## Descrição do projeto
 
-O VR Text to Speech é um projeto de ferramenta de conversão de texto em fala (TTS) em um overlay para SteamVR, voltado ao uso no VRChat. A interface permitirá digitar mensagens em realidade virtual e reproduzir o áudio sintetizado por meio de um microfone virtual.
+O ApaMic é uma ferramenta de processamento de voz para Windows, voltada à comunicação no VRChat e em outros aplicativos que utilizam microfone. O programa permite aplicar efeitos à voz, converter texto em fala (TTS) e reconhecer a fala como texto (STT), combinando o microfone, mensagens digitadas e arquivos de áudio em uma saída de microfone virtual.
 
-A síntese de voz utiliza o [Tiny Voca](https://github.com/n4ze3m/tiny-voca), um modelo leve com execução na CPU. A ferramenta implementa automações com OSC, protocolo utilizado pelo VRChat para comunicação com aplicações externas, e conta com correção de texto e um teclado personalizável com atalhos no próprio overlay.
+A interface organiza essas funções em presets construídos em um editor de nós, no qual as conexões definem o caminho do áudio, do texto e dos controles. Cada preset possui um painel de controles para uso cotidiano e um overlay de desktop personalizável, com botões, ajustes e campos de texto ligados às configurações dos nós.
+
+A síntese de voz utiliza o [Tiny Voca](https://github.com/n4ze3m/tiny-voca) e o [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX), enquanto o reconhecimento de fala utiliza o [Parakeet TDT 0.6B v3](https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx). Os modelos acompanham a aplicação e executam localmente na CPU, sem serviços de nuvem. A interface e os recursos de fala são em inglês, e o áudio, os textos, os presets e as gravações permanecem no computador.
+
+A integração opcional com SteamVR oferece teclado, legendas e atalhos em overlays no espaço virtual. A ferramenta também conta com correção de texto e automações por OSC, protocolo utilizado pelo VRChat para comunicação com aplicações externas, restritas a aplicativos no mesmo computador. O programa pode ser utilizado tanto no desktop quanto em realidade virtual.
 
 ## Ficha do projeto
 
@@ -31,3 +35,31 @@ Já o corpo tem uma dupla função. Ele é o corpo físico do usuário, que usa 
 ### Risco
 
 O risco aqui não é físico, mas perceptivo e social: com vozes cada vez mais naturais, o programa pode enganar os outros jogadores, fazendo-os acreditar que o áudio sintetizado é a voz biológica real do usuário, ao mesmo tempo em que corre o risco oposto de quebrar a ilusão se houver atraso na fala ou artificialidade excessiva.
+
+
+## Moodboard
+
+![alt text](assets/Moodboard.png)
+
+Inspirações:
+
+O OVR Toolkit utiliza o OpenVR para disponibilizar overlays no SteamVR, reunindo informações e controles como nível de bateria dos rastreadores, relógio e reprodução de música.
+
+O OyasumiVR é uma ferramenta de automação voltada a pessoas que dormem no VRChat. Ao identificar que o usuário adormeceu, o programa reduz o brilho do visor e altera seu status no jogo. Também permite aceitar automaticamente convites de usuários incluídos em uma lista de permissões.
+
+O OVR Advanced Settings amplia as configurações e os recursos de controle do SteamVR, incluindo ferramentas de depuração e ajustes do espaço de jogo. Entre suas funções está o playspace mover, que permite deslocar o espaço virtual por meio de um atalho no controle, como se o usuário segurasse e arrastasse o ambiente ao seu redor.
+
+O XSOverlay oferece uma alternativa ao OVR Toolkit, com uma interface própria e maior foco na visualização e na interação com o desktop por meio de overlays em realidade virtual.
+
+
+## Mapa de Interação
+
+![alt text](assets/Mapa_de_Interacao.png)
+
+O mapa apresenta a primeira versão da interface dos overlays. Todos podem ser reposicionados no espaço virtual e fixados à cabeça ou a qualquer um dos controles, permitindo adaptar sua disposição ao uso em realidade virtual.
+
+O relógio funciona como uma versão simplificada do menu, exibindo o status do microfone e o preset em uso. Ele reúne os botões mais utilizados em um painel no pulso principal, facilitando o acesso aos controles durante o uso.
+
+O menu reúne todas as opções de controle disponíveis em realidade virtual. Além dos comandos presentes no relógio, oferece botões adicionais e permite alternar entre presets e ocultar as legendas.
+
+As legendas ficam, por padrão, fixadas ao campo de visão do usuário, acompanhando os movimentos da cabeça. Elas exibem, em tempo real, o histórico de textos enviados para conversão em fala (TTS) ou obtidos pelo reconhecimento de fala (STT), permitindo acompanhar a comunicação.
